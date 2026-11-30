@@ -253,7 +253,7 @@ get_admin_orders = async(req, res) => {
         await customerOrder.findByIdAndUpdate(orderId, {
             delivery_status : status
         })
-        responseReturn(res,200, {message: 'order Status change success'})
+        responseReture(res,200, {message: 'order Status change success'})
     } catch (error) {
         console.log('get admin status error' + error.message)
         responseReture(res,500, {message: 'internal server error'})
@@ -339,13 +339,6 @@ get_admin_orders = async(req, res) => {
 
   // End Method
 
-  order_confirm = async (req,res) => {
-    const {orderId} = req.params
-    console.log(orderId)
-  }
-
-  // End Method
-
    order_confirm = async (req,res) => {
     const {orderId} = req.params
     try {
@@ -376,7 +369,7 @@ get_admin_orders = async(req, res) => {
                 year: splitTime[2]
              }) 
         }
-        responseReturn(res, 200, {message: 'success'}) 
+        responseReture(res, 200, {message: 'success'}) 
         
         
     } catch (error) {
