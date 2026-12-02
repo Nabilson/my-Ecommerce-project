@@ -10,7 +10,7 @@ router.put('/payment/active-stripe-connect-account/:activeCode', authMiddleware,
 
 router.get('/payment/seller-payment-details/:sellerId', authMiddleware, paymentController.get_seller_payment_details)
 
-router.post('/payment/withdrowal-request',authMiddleware,paymentController.withdrowal_request)
+router.post('/payment/withdrowal-request',authMiddleware,paymentController.withdrawal_request)
 
 //router.get('/logout', authMiddleware, authControllers.logout)
 

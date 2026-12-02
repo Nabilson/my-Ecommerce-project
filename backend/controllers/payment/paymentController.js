@@ -170,7 +170,7 @@ create_stripe_connect_account = async(req, res) => {
                 sellerId,
                 amount: parseInt(amount)
             })
-            responseReturn(res, 200,{ withdrowal, message: 'Withdrowal Request Send'})
+            responseReturn(res, 200,{ withdrawal, message: 'Withdrowal Request Send'})
         } catch (error) {
             responseReturn(res, 500,{ message: 'Internal Server Error'})
         }

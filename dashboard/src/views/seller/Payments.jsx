@@ -6,6 +6,7 @@ import { FaCartShopping } from "react-icons/fa6";
 import {FixedSizeList as List} from 'react-window';
 import { get_seller_payment_details, messageClear, send_withdrawal_request } from '../../store/Reducers/paymentReducer';
 import toast from 'react-hot-toast';
+import moment from 'moment';
 
 function handleOnWheel({deltaY}) {
 	console.log('handleOnWheel', deltaY)
@@ -46,11 +47,11 @@ const Payments = () => {
 		return (
 				<div style={style} className='flex text-sm text-white text-sm'>
 					<div className='w-[25%] p-2 whitespace-nowrap'>{index + 1}</div>	
-					<div className='w-[25%] p-2 whitespace-nowrap' >$8546</div>
+					<div className='w-[25%] p-2 whitespace-nowrap' >${pendingWithdraws[index]?.amount}</div>
 					<div className='w-[25%] p-2 whitespace-nowrap'>
-						<span className='py-[1px] px-[5px] bg-slate-300 text-blue-500 rounded-md text-sm'>Pending</span>
+						<span className='py-[1px] px-[5px] bg-slate-300 text-blue-500 rounded-md text-sm'>{pendingWithdraws[index]?.status}</span>
 					</div>
-					<div className='w-[25%] p-2 whitespace-nowrap'>25 Dec 2024</div>
+					<div className='w-[25%] p-2 whitespace-nowrap'> {moment(pendingWithdraws[index]?.createdAt).format('LL')}</div>
 								
 				</div>
 			)
@@ -85,8 +86,8 @@ const Payments = () => {
 
                 <div className='flex justify-between items-center p-5 bg-[#ecebff] rounded-md gap-3'>
                     <div className='flex flex-col justify-start items-start text-[#5c5a5a]'>
-                        <h2 className='text-2xl font-bold'>150</h2>
-                        <span className='text-md font-bold'>${availableAmount}</span>
+                        <h2 className='text-2xl font-bold'>${availableAmount}</h2>
+                        <span className='text-md font-bold'>Available Amount</span>
                     </div>
 
                     <div className='w-[40px] h-[47px] rounded-full bg-[#760077] flex justify-center  items-center text-xl'>
@@ -97,8 +98,8 @@ const Payments = () => {
 
                 <div className='flex justify-between items-center p-5 bg-[#fde2ff] rounded-md gap-3 '>
                     <div className='flex flex-col justify-start items-start text-[#5c5a5a]'>
-                        <h2 className='text-3xl font-bold'>$100</h2>
-                        <span className='text-md font-bold'>${withdrawAmount}</span>
+                        <h2 className='text-3xl font-bold'>${withdrawAmount}</h2>
+                        <span className='text-md font-bold'>Withdraw Amount</span>
                     </div>
 
                     <div className='w-[40px] h-[47px] rounded-full bg-[#760077] flex justify-center  items-center text-xl'>
@@ -109,8 +110,8 @@ const Payments = () => {
 
                 <div className='flex justify-between items-center p-5 bg-[#ecebff] rounded-md gap-3'>
                     <div className='flex flex-col justify-start items-start text-[#5c5a5a]'>
-                        <h2 className='text-3xl font-bold'>$0</h2>
-                        <span className='text-md font-bold'>${pendingAmount}</span>
+                        <h2 className='text-3xl font-bold'>${pendingAmount}</h2>
+                        <span className='text-md font-bold'>Pending Amount</span>
                     </div>
 
                     <div className='w-[40px] h-[47px] rounded-full bg-[#760077] flex justify-center  items-center text-xl'>
@@ -149,8 +150,8 @@ const Payments = () => {
 						style = {{ minWidth : '340px'}}
 						className = 'List'
 						height={400}
-						itemCount = {10}
-						itemSize = {40}
+						itemCount = {pendingWithdraws.length}
+						itemSize = {35}
 						outerElementType={outerElementType}
 						>
 							{Row}

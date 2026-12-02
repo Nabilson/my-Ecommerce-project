@@ -10,7 +10,7 @@ const withdrawSchema = new Schema({
         required : true
     },
     status: {
-        type: Number,
+        type: String,
         default : 'pending'
     }
 },{ timestamps: true })

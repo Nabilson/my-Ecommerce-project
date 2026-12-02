@@ -2,22 +2,6 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api from "../../api/api";
 
 
-export const get_seller_request  = createAsyncThunk(
-     'seller/get_seller_request',
-     async({sellerId,{rejectWithValue, fulfillWithValue}) => {
-         
-         try {
-              
-             const {data} = await api.get(`/payment/seller-payment-details/${sellerId} `,{withCredentials: true}) 
-             return fulfillWithValue(data)
-         } catch (error) {
-             // console.log(error.response?.data)
-             return rejectWithValue(error.response?.data ?? { error: error.message, message: error.message })
-         }
-     }
- )
-
-
 // End method
 
  export const get_seller_payment_details  = createAsyncThunk(
@@ -25,7 +9,7 @@ export const get_seller_request  = createAsyncThunk(
      async( sellerId,{rejectWithValue, fulfillWithValue}) => {
          
          try {              
-             const {data} = await api.get(`/r`,{withCredentials: true}) 
+             const {data} = await api.get(`/payment/seller-payment-details/${sellerId}`,{withCredentials: true}) 
              
              return fulfillWithValue(data)
          } catch (error) {
@@ -88,17 +72,17 @@ export const paymentReducer = createSlice({
             state.availableAmount = payload.availableAmount;
         })
 
-        .addCase(send_withdrowal_request.pending, (state, { payload }) => {
+        .addCase(send_withdrawal_request.pending, (state, { payload }) => {
             state.loader = true  
         })
-        .addCase(send_withdrowal_request.rejected, (state, { payload }) => {
+        .addCase(send_withdrawal_request.rejected, (state, { payload }) => {
             state.loader = false  
             state.errorMessage = payload.message; 
         })
-        .addCase(send_withdrowal_request.fulfilled, (state, { payload }) => {
-            state.loader = true  
+        .addCase(send_withdrawal_request.fulfilled, (state, { payload }) => {
+            state.loader = false  
             state.successMessage = payload.message; 
-            state.pendingWithdraws = [...state.pendingWithdrows,payload.withdrowal]; 
+            state.pendingWithdraws = [...state.pendingWithdraws,payload.withdrawal]; 
             state.availableAmount = state.availableAmount - payload.withdrowal.amount; 
             state.pendingAmount = payload.withdrowal.amount; 
         })
